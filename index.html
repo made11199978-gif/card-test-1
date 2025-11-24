@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมสุ่มการ์ดตัวละคร (เปิดทีละใบ)</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <div id="interactive-bg"></div>
+</head>
+<body>
+
+    <h1>เกมสุ่มการ์ดตัวละคร (เปิดทีละใบ, ดับเบิลคลิกเพื่อทิ้ง)</h1>
+
+    <div id="deck-area">
+        <h2>กองสุ่มการ์ด (คลิกเพื่อเปิด, ดับเบิลคลิกเพื่อทิ้งการ์ดที่เปิดแล้ว)</h2>
+        <div id="card-deck" class="card-container">
+            </div>
+        <button id="draw-button">สุ่ม/จัดเรียงการ์ดใหม่</button>
+    </div>
+    
+    <div id="piles-area">
+        <h2>กองการ์ดที่ถูกทิ้ง (จะถูกปิดไว้)</h2>
+        <div id="discard-pile" class="pile-container">
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

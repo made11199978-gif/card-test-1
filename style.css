@@ -1,0 +1,183 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+}
+
+/* ---------------- พื้นหลังลูกเล่น (Interactive Background) ---------------- */
+#interactive-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #222; 
+    
+    background-image: radial-gradient(
+        circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+        rgba(0, 123, 255, 0.3), 
+        rgba(34, 34, 34, 1) 
+    );
+    transition: background-image 0.05s linear;
+}
+
+h1, h2 {
+    color: #fff;
+    text-align: center;
+}
+
+#deck-area, #piles-area {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.95);
+    width: 90%;
+    max-width: 1000px;
+    z-index: 1;
+}
+
+#card-deck, #discard-pile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 150px;
+    border: 1px dashed #aaa;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* ---------------- การ์ด (Card) ---------------- */
+.card-wrapper {
+    width: 120px;
+    height: 180px;
+    perspective: 1000px;
+    cursor: pointer;
+    position: relative;
+    margin: 5px;
+    will-change: transform, z-index; 
+    /* ปรับปรุง: เพิ่ม transition ให้กับ z-index และ transform */
+    transition: z-index 0.3s, transform 0.6s ease-in-out; 
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    /* ปรับปรุง: เพิ่ม transition ให้กับ transform และ box-shadow */
+    transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    font-weight: bold;
+}
+
+.card-back {
+    background-color: #ff4500;
+    color: white;
+    font-size: 1.5em;
+    transform: rotateY(0deg);
+}
+
+.card-front {
+    background-color: #fff;
+    color: #333;
+    border: 3px solid #007bff;
+    transform: rotateY(180deg);
+}
+
+/* ---------------- การขยายและข้อความบทบาท ---------------- */
+
+.card-wrapper.card-selected {
+    z-index: 100;
+}
+
+/* เอฟเฟกต์บังแสง (Dimming) */
+.card-wrapper.card-selected .card {
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.5), 0 0 0 9999px rgba(0, 0, 0, 0.7); 
+}
+
+/* กำหนดการขยายและการยกขึ้นสำหรับสถานะที่ถูกเลือก */
+.card-wrapper.card-selected .card {
+    transform: scale(1.5) translateY(-50px);
+}
+
+/* การรวมการพลิกและการขยายสำหรับสถานะที่เปิดแล้ว */
+.card-wrapper.card-selected .card.flipped {
+    transform: rotateY(180deg) scale(1.5) translateY(-50px);
+}
+
+/* สไตล์สำหรับข้อความบทบาทที่ได้รับ */
+.role-text {
+    position: absolute;
+    bottom: -30px; 
+    padding: 5px 10px;
+    background-color: #f7d54d;
+    color: #333;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    opacity: 0;
+    /* ปรับปรุง: หน่วงเวลาให้เกิดหลังการขยาย */
+    transition: opacity 0.3s 0.6s, transform 0.3s 0.6s; 
+    transform: translateY(10px);
+}
+
+.card-wrapper.card-selected .role-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------------- การ์ดในกองทิ้ง ---------------- */
+#discard-pile .card-wrapper {
+    cursor: default;
+}
+
+#discard-pile .card {
+    transform: rotateY(0deg) !important;
+}
+
+#discard-pile .card-front {
+    transform: rotateY(180deg);
+    visibility: hidden;
+}
+#discard-pile .card-back {
+    visibility: visible;
+}
